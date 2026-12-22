@@ -892,7 +892,9 @@ window.addEventListener("beforeunload",function(e){if(dirty){e.preventDefault();
 /* ---------- PDF, share, first run ---------- */
 var dl=null;
 var inClaude=!!(window.claude&&window.claude.use);
+function toApp(blob,name,share){var r=new FileReader();r.onload=function(){window.AndroidApp.save(name,String(r.result).split(",")[1],share);};r.readAsDataURL(blob);}
 function saveFile(blob,name){
+  if(window.AndroidApp){toApp(blob,name,false);return;}
   if(inClaude){
     if(!dl){toast("Saving files is not available in this view");return;}
     dl.save({filename:name,data:blob}).then(function(){toast("Saved");},function(e){toast(e&&e.code==="declined"?"Not saved":"Could not save the file");});return;}
@@ -937,13 +939,15 @@ function onPdf(which,share){
   toast("Making PDF…");
   makePdf(which).then(function(blob){
     if(!blob)return;var name=pdfName(which);
-    if(share){navigator.share({files:[new File([blob],name,{type:"application/pdf"})]}).catch(function(e){if(e.name!=="AbortError")saveFile(blob,name);});}
+    if(share&&window.AndroidApp){toApp(blob,name,true);}
+    else if(share){navigator.share({files:[new File([blob],name,{type:"application/pdf"})]}).catch(function(e){if(e.name!=="AbortError")saveFile(blob,name);});}
     else saveFile(blob,name);
   }).catch(function(){toast("Could not make the PDF");});
 }
 $$("[data-pdf]").forEach(function(b){b.onclick=function(){onPdf(b.dataset.pdf,false);};});
 $$("[data-share]").forEach(function(b){b.onclick=function(){onPdf(b.dataset.share,true);};});
 try{if(!inClaude&&navigator.canShare&&navigator.canShare({files:[new File(["x"],"a.pdf",{type:"application/pdf"})]}))$$("[data-share]").forEach(function(b){b.hidden=false;});}catch(e){}
+if(window.AndroidApp){$$("[data-share]").forEach(function(b){b.hidden=false;});$$("[data-print]").forEach(function(b){b.hidden=true;});}
 if(inClaude){$$("[data-print]").forEach(function(b){b.hidden=true;});window.claude.use("downloads").then(function(x){dl=x;});}
 if(IMG_LOGO)$("#hdLogo").src=IMG_LOGO;
 if(!MIXES.length){
