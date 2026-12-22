@@ -41,7 +41,8 @@ fieldset{border:1px solid #ccd;border-radius:8px;margin:10px 0}
 .top img{height:48px}.ttl{flex:1;text-align:center;font-weight:700;font-size:19px}.std{font-size:12px;text-align:right}
 .prj p span{font-weight:700}
 .sec{display:flex;gap:8px;margin-top:6px}.sec>b{width:28px;flex:none}.sec>div{flex:1;min-width:0}
-.hd{font-weight:700}.hd i{float:right}
+.hd{font-weight:700;position:relative}.hd i{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+#hLogo{height:30px;background:#fff;border-radius:4px;padding:2px}
 .hl{background:#ff0}.red{color:#c00;font-weight:700}.warn{color:#c00;font-weight:700}
 table{border-collapse:collapse}
 .st{width:100%;margin-top:4px}.st td{border:1px solid #000;padding:0 6px}.st td:first-child{width:36px}.st td:last-child{width:32%}
