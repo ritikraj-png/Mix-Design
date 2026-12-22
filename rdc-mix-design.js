@@ -456,7 +456,6 @@ $('f').addEventListener('submit', e => {
   const b = back(cur);
   if (b && (b.wc < 0.2 || b.wc > 1.0)) { stop(`Sheet not made — the quantities give w/cm ${fx(b.wc, 3)}, outside 0.20–1.00. Check cement, fly ash, microsilica and water.`); cur = null; return; }
   render(); show(2); msg('');
-  try { localStorage.setItem('rdcStipInputs', JSON.stringify(cur)); } catch (e) {}
 });
 function setType(user) {
   const t = ctype(); $('f').dataset.t = t; if (typeof markMode === 'function') markMode();
@@ -676,7 +675,10 @@ $('bXlsx').addEventListener('click', async () => {
 let localAdm = null; try { localAdm = JSON.parse(localStorage.getItem('rdcAdmin') || 'null'); } catch (e) {}
 applySettings(localAdm, localAdm ? 'Set by admin in this browser.' : 'Default RDC material data.');
 fillSaved();
-try { const c = JSON.parse(localStorage.getItem('rdcStipInputs') || 'null'); if (c && c.mode === 'b') putInputs(c); else setType(true); } catch (e) { setType(true); }
+// every opening starts with an empty form; saved designs are reopened from the list
+putInputs({mode: 'b', ctype: 'conv'});
+try { localStorage.removeItem('rdcStipInputs'); } catch (e) {}
+addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
 (async () => {
   const use = n => window.claude?.use?.(n).catch?.(() => null) ?? Promise.resolve(null);
   use('downloads').then(d => { dl = d; });
