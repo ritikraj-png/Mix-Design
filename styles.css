@@ -1,0 +1,65 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:16px/1.4 system-ui,sans-serif;background:#f3f5f3;color:#111}
+header{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;background:#0b6b2b;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+h1{font-size:18px;margin:0;flex:1}h3{font-size:14px;margin:16px 0 6px}
+main,#msg{max-width:860px;margin:0 auto;padding:0 12px}
+main{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+#msg:not(:empty){padding:8px 12px;color:#0b6b2b}
+body.s1 #step2,body.s2 #step1{display:none}
+button,input,select{font:inherit;min-height:44px;border-radius:8px;border:1px solid #aab5ac;background:#fff;color:#111;padding:8px 12px}
+button.main{background:#0b6b2b;border-color:#0b6b2b;color:#fff;font-weight:600}
+button:disabled{opacity:.45}
+header button{min-height:36px;padding:4px 10px}
+label{display:block;margin-top:10px;font-size:14px}
+label input:not([type=radio]),label select{display:block;width:100%;margin-top:3px;font-size:16px}
+input[readonly]{background:#e8ebe8}
+input[aria-invalid=true]{border-color:#c00}
+small{display:block;color:#566;font-size:12px}.err{display:block;color:#c00;font-size:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;align-items:start}
+#f[data-t=conv] .flow,#f:not([data-t=conv]) .conv{display:none}
+.mode{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.mode label{margin:0;min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid #aab5ac;border-radius:8px;background:#fff}
+.mode label.on{background:#0b6b2b;color:#fff}.mode label.kf{outline:2px solid #f90}
+.mode input{position:absolute;opacity:0;pointer-events:none}
+.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.row button{flex:1}
+#goErr,#lockNote{margin-top:12px;padding:8px 12px;border-radius:8px;background:#fdecec;color:#900}
+details{margin-top:20px}dl{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:14px}dd{margin:0}
+#kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+#kpi div{background:#fff;border-radius:8px;padding:8px 10px}#kpi span{display:block;font-size:12px;color:#566}
+#checks{list-style:none;padding:0;font-size:14px}.ok{color:#0b6b2b}.bad{color:#c00;font-weight:600}
+dialog{width:min(560px,96vw);max-height:92dvh;border:0;border-radius:12px;padding:14px}
+fieldset{border:1px solid #ccd;border-radius:8px;margin:10px 0}
+.bar{position:sticky;bottom:-14px;background:#fff;padding:8px 0}
+
+/* calculation sheet: fixed A4-like width, scaled to fit the phone */
+#paperWrap{overflow-x:auto}
+#paper{width:820px;background:#fff;color:#000;font:13px/1.25 Arial,sans-serif}
+.pg{background:#fff;padding:14px 24px;margin-bottom:14px}
+.pg p{margin:3px 0;display:flow-root}
+.top{display:flex;align-items:center;gap:12px;border-bottom:2px solid #000;padding-bottom:6px}
+.top img{height:48px}.ttl{flex:1;text-align:center;font-weight:700;font-size:19px}.std{font-size:12px;text-align:right}
+.prj p span{font-weight:700}
+.sec{display:flex;gap:8px;margin-top:6px}.sec>b{width:28px;flex:none}.sec>div{flex:1;min-width:0}
+.hd{font-weight:700}.hd i{float:right}
+.hl{background:#ff0}.red{color:#c00;font-weight:700}.warn{color:#c00;font-weight:700}
+table{border-collapse:collapse}
+.st{width:100%;margin-top:4px}.st td{border:1px solid #000;padding:0 6px}.st td:first-child{width:36px}.st td:last-child{width:32%}
+.box{border:1px solid #000;padding:4px 10px;margin-top:4px}
+.eq{display:flex;gap:10px;margin:3px 0}.eq small{flex:1;text-align:right;font-size:12px;color:#000}
+.ctr{text-align:center}
+.calc{display:grid;grid-template-columns:28px 230px 20px 1fr;gap:4px;margin:7px 0;align-items:center}
+.fr{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle}
+.fr span:first-child{border-bottom:1px solid #000;padding:0 6px}.x{margin:0 6px}.v{font-weight:700}
+.pn{text-align:right;font-size:12px}
+.mini td,.ssd td,.ssd th{border:1px solid #000;padding:0 10px}
+.two{display:flex;gap:24px;flex-wrap:wrap}
+.notes{font-size:12px;margin-top:14px}
+.foot{display:flex;justify-content:space-between;align-items:flex-end}.foot img{height:44px}.sign p:first-child{margin-bottom:40px;font-weight:700}
+
+@media print{
+  header,#msg,#step1,#step2>.row,#kpi,#checks{display:none!important}
+  body{background:#fff}main{max-width:none;padding:0}
+  #paper{zoom:.88!important}.pg{margin:0;padding:0;break-after:page}
+  @page{size:A4;margin:10mm}
+}

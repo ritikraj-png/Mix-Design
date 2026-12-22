@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b6b2b">
+<title>RDC Mix Design</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="s1">
+<header><h1>RDC Mix Design</h1><button id="bApp" type="button" hidden>Install app</button><button id="bAdmin" type="button" hidden>Materials</button></header>
+<p id="msg" role="status"></p>
+<main>
+<section id="step1">
+<label class="q"><span>Open a saved design</span><select id="saved"><option value="">Choose…</option></select></label>
+<form id="f" novalidate data-t="conv">
+<div class="mode">
+<label><input type="radio" name="t" id="tC" checked>Conventional</label>
+<label><input type="radio" name="t" id="tF">Free flow</label>
+<label><input type="radio" name="t" id="tS">SCC</label>
+</div>
+<div id="lockNote" hidden>
+<p data-n="conv">Conventional concrete goes up to M60. <button type="button" class="lk" data-t="tF">Use Free flow</button> <button type="button" class="lk" data-t="tS">Use SCC</button></p>
+<p data-n="ff">Free flow starts at M20. <button type="button" class="lk" data-t="tC">Use Conventional</button></p>
+<p data-n="scc">SCC starts at M25. <button type="button" class="lk" data-t="tC">Use Conventional</button></p>
+</div>
+<label class="q ">
+<span id="l_project">Project name</span><input id="project" type="text" inputmode="text" autocomplete="off"></label>
+<label class="q ">
+<span id="l_address">Address</span><input id="address" type="text" inputmode="text" autocomplete="off"></label>
+<label class="q ">
+<span id="l_grade">Grade (M)</span><input id="grade" type="text" inputmode="decimal" autocomplete="off"><small id="gHint"></small></label>
+<label class="q ">
+<span id="slLbl">Slump requirement</span><input id="slump" type="text" inputmode="decimal" autocomplete="off"><small id="slHint"></small></label>
+<h3>Trial quantities (kg/m³)</h3><div class="grid"><label class="q ">
+<span id="l_qC">Cement</span><input id="qC" type="text" inputmode="decimal" autocomplete="off"></label>
+<label class="q ">
+<span id="l_qF">Fly ash</span><input id="qF" type="text" inputmode="decimal" autocomplete="off"></label>
+<label class="q ">
+<span id="l_qM">Microsilica</span><input id="qM" type="text" inputmode="decimal" autocomplete="off"></label>
+<label class="q ">
+<span id="l_qW">Water</span><input id="qW" type="text" inputmode="decimal" autocomplete="off"></label>
+<label class="q ">
+<span id="l_qA">Admixture</span><input id="qA" type="text" inputmode="decimal" autocomplete="off"></label>
+<label class="q conv">
+<span id="l_qCR">CA reduction %</span><input id="qCR" type="text" inputmode="decimal" autocomplete="off"></label>
+<label class="q flow">
+<span id="l_qP">Powder content</span><input id="qP" type="text" inputmode="decimal" autocomplete="off"><small id="pHint"></small></label>
+<label class="q flow">
+<span id="l_qFi">Sand fines &lt;0.125 mm %</span><input id="qFi" type="text" inputmode="decimal" autocomplete="off"></label>
+<label class="q flow">
+<span id="l_q20">20 mm share %</span><input id="q20" type="text" inputmode="decimal" autocomplete="off"><small id="s20"></small></label>
+</div>
+<p id="bcOut"></p>
+<div id="goErr" role="alert" hidden></div>
+<div class="row"><button type="submit" class="main">Make mix design</button><button type="button" id="bClear">Clear</button></div>
+</form>
+<details><summary>Material data in use</summary><p id="admSrc"></p><dl id="matList"></dl></details>
+</section>
+<section id="step2">
+<div class="row"><button id="bEdit">Edit</button><button id="bNew">New</button><button id="bSave">Save</button></div>
+<div class="row"><button id="bPdf" class="main">Share PDF</button><button id="bXlsx">Excel</button><button id="bCopy">Copy table</button><button id="bPrint">Print</button></div>
+<div id="kpi"><div><span>Target strength</span><b>–</b></div><div><span>Cementitious</span><b>–</b></div><div><span>Water</span><b>–</b></div><div><span>Density</span><b>–</b></div></div>
+<ul id="checks"></ul>
+<div id="paperWrap"><div id="paper"></div></div>
+</section>
+</main>
+<dialog id="dlg"><h2>Material data</h2><p id="admNote"></p><fieldset><legend>Cement</legend><label>Material<input id="a_matC" ></label><label>Source<input id="a_srcC" ></label><label>Specific gravity<input id="a_sgC" inputmode=decimal></label></fieldset><fieldset><legend>Fly ash</legend><label>Material<input id="a_matF" ></label><label>Source<input id="a_srcF" ></label><label>Specific gravity<input id="a_sgF" inputmode=decimal></label></fieldset><fieldset><legend>Microsilica</legend><label>Material<input id="a_matM" ></label><label>Source<input id="a_srcM" ></label><label>Specific gravity<input id="a_sgM" inputmode=decimal></label></fieldset><fieldset><legend>Admixture</legend><label>Material<input id="a_matA" ></label><label>Source<input id="a_srcA" ></label><label>Specific gravity<input id="a_sgA" inputmode=decimal></label></fieldset><fieldset><legend>Water</legend><label>Material<input id="a_matW" ></label><label>Source<input id="a_srcW" ></label><label>Specific gravity<input id="a_sgW" inputmode=decimal></label></fieldset><fieldset><legend>20 mm aggregate</legend><label>Material<input id="a_mat20" ></label><label>Source<input id="a_src20" ></label><label>Specific gravity<input id="a_sg20" inputmode=decimal></label></fieldset><fieldset><legend>10 mm aggregate</legend><label>Material<input id="a_mat10" ></label><label>Source<input id="a_src10" ></label><label>Specific gravity<input id="a_sg10" inputmode=decimal></label></fieldset><fieldset><legend>Fine aggregate</legend><label>Material<input id="a_matFA" ></label><label>Source<input id="a_srcFA" ></label><label>Specific gravity<input id="a_sgFA" inputmode=decimal></label></fieldset><fieldset><legend>Test data and stipulations</legend><label>Water absorption CA (10/20 mm)<input id="a_waCA" ></label><label>Water absorption FA<input id="a_waFA" inputmode=decimal></label><label>Free moisture<input id="a_moist" ></label><label>Cement type<input id="a_cementType" ></label><label>Maximum aggregate size<select id="a_maxAgg"><option value="10 mm">10 mm</option><option value="12.5 mm">12.5 mm</option><option value="20 mm">20 mm</option><option value="40 mm">40 mm</option></select></label><label>20 mm share of coarse aggregate %<input id="a_ca20" inputmode=decimal></label><label>Sand zone<select id="a_zone"><option value="I">I</option><option value="II">II</option><option value="III">III</option><option value="IV">IV</option></select></label><label>Exposure<select id="a_exposure"><option value="Mild">Mild</option><option value="Moderate">Moderate</option><option value="Severe">Severe</option><option value="Very severe">Very severe</option><option value="Extreme">Extreme</option></select></label><label>Member<select id="a_member"><option value="rcc">RCC</option><option value="pcc">PCC</option></select></label><label>Minimum cement (blank = IS 456)<input id="a_minCement" inputmode=decimal></label><label>Maximum w/c (blank = IS 456)<input id="a_maxWC" inputmode=decimal></label><label>Placing method<input id="a_placing" ></label><label>Aggregate type<input id="a_aggType" ></label><label>Aggregate shape<select id="a_aggShape"><option value="angular">Angular</option><option value="subangular">Sub-angular</option><option value="gravelcrushed">Gravel with crushed</option><option value="rounded">Rounded</option></select></label><label>Site control<select id="a_siteControl"><option value="good">Good</option><option value="fair">Fair</option></select></label><label>Admixture type<input id="a_admixType" ></label><label>Admixture dosage on<select id="a_admixBase"><option value="cfm">Cement + fly ash + microsilica</option><option value="cf">Cement + fly ash</option><option value="cm">Cement + microsilica</option><option value="c">Cement only</option></select></label><label>Slump tolerance ± mm<input id="a_slumpTol" inputmode=decimal></label><label>Retention time<input id="a_retention" ></label><label>Signatory name<input id="a_signName" ></label><label>Signatory designation<input id="a_signDesig" ></label></fieldset>
+<div class="row bar"><button id="bAdmSave" class="main" type="button">Save</button><button id="bAdmReset" type="button">Defaults</button><button id="bAdmX" type="button">Close</button></div></dialog>
+<script src="rdc-mix-design.js"></script>
+<script src="pwa.js"></script>
+</body>
+</html>
