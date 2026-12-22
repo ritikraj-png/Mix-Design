@@ -58,15 +58,3 @@ table{border-collapse:collapse}
 .notes{font-size:12px;margin-top:14px}
 .foot{display:flex;justify-content:space-between;align-items:flex-end}.foot img{height:44px}.sign p:first-child{margin-bottom:40px;font-weight:700}
 
-@media print{
-  @page{size:A4 portrait;margin:0}
-  header,#msg,#step1,#step2>.row,#kpi,#checks,dialog{display:none!important}
-  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  html,body{background:#fff;margin:0;padding:0}
-  main{max-width:none;margin:0;padding:0}
-  #paperWrap{overflow:visible}
-  #paper{width:auto;zoom:1!important}
-  /* each sheet page is scaled to one A4 page; --pz is measured in pwa.js */
-  .pg{width:820px;margin:0 auto;padding-top:40px;padding-bottom:0;zoom:var(--pz,.74);break-inside:avoid}
-  .pg+.pg{break-before:page}
-}

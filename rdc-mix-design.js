@@ -651,13 +651,6 @@ $('bPdf').addEventListener('click', async () => {
   } catch (e) { msg('Could not make the PDF — check your internet connection and try again.'); }
   btn.disabled = false; btn.textContent = t0;
 });
-$('bPrint').addEventListener('click', () => {
-  if (!last) return;
-  if (deskApp && deskApp.window && deskApp.window.print) { deskApp.window.print().then(ok => msg(ok ? 'Sent to printer.' : 'Print cancelled.'), e => msg('Could not open print — click in the window and try again, or use Download PDF.')); return; }
-  msg('Opening print… If no print window appears (some phones and apps block it), use Download PDF and print that file.');
-  try { window.print(); } catch (e) {}
-});
-
 let xlsxP = null;
 function getXLSX() { if (!xlsxP) xlsxP = new Promise((ok, no) => { if (window.XLSX) return ok(XLSX); const s = document.createElement('script'); s.src = 'vendor/xlsx.full.min.js'; s.onload = () => ok(window.XLSX); s.onerror = no; document.head.appendChild(s); }); return xlsxP; }
 $('bXlsx').addEventListener('click', async () => {
