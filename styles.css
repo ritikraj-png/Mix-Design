@@ -38,7 +38,7 @@ fieldset{border:1px solid #ccd;border-radius:8px;margin:10px 0}
 .pg{background:#fff;padding:14px 24px;margin-bottom:14px}
 .pg p{margin:3px 0;display:flow-root}
 .top{display:flex;align-items:center;gap:12px;border-bottom:2px solid #000;padding-bottom:6px}
-.top img{height:48px}.ttl{flex:1;text-align:center;font-weight:700;font-size:19px}.std{font-size:12px;text-align:right}
+.top img{height:58px}.ttl{flex:1;text-align:center;font-weight:700;font-size:19px}.std{font-size:12px;text-align:right}
 .prj p span{font-weight:700}
 .sec{display:flex;gap:8px;margin-top:6px}.sec>b{width:28px;flex:none}.sec>div{flex:1;min-width:0}
 .hd{font-weight:700;position:relative}.hd i{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
