@@ -10,6 +10,9 @@ import android.provider.MediaStore;
 import android.util.Base64;
 import android.webkit.*;
 import android.widget.Toast;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
 import java.io.OutputStream;
 
 /** Shows the Mix & Quote web app and lets it open the setup file and save or share PDFs. */
@@ -46,7 +49,15 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
-        web.loadUrl(HOME);
+        // A private build carries its own page with data; the public build loads the website
+        try (InputStream in = getAssets().open("app.html")) {
+            ByteArrayOutputStream page = new ByteArrayOutputStream();
+            byte[] buf = new byte[8192];
+            for (int n; (n = in.read(buf)) > 0; ) page.write(buf, 0, n);
+            web.loadDataWithBaseURL(HOME, page.toString("UTF-8"), "text/html", "UTF-8", null);
+        } catch (IOException e) {
+            web.loadUrl(HOME);
+        }
     }
 
     @Override
