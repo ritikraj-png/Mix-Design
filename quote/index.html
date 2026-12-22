@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4a2d8a">
+<title>Mix &amp; Quote</title>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root{
+  --pur:#4a2d8a; --pur-d:#35206a; --grn:#2f9b4c; --grn-l:#e7f5ec;
+  --ink:#1d1b26; --mut:#6b6878; --line:#e3e0ea; --bg:#f5f4f8; --card:#fff;
+  --warn:#b4231a; --yel:#ffff66;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{max-width:760px;margin:0 auto;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+header.top{position:sticky;top:0;z-index:20;background:var(--pur);color:#fff;padding:10px 14px calc(10px) 14px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+header.top img{height:26px;border-radius:3px;background:#fff}
+header.top .t{font-weight:700;font-size:16px;line-height:1.15}
+header.top .s{font-size:12px;opacity:.8}
+main{padding:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{margin:0 0 10px;font-size:15px;letter-spacing:.2px;color:var(--pur-d)}
+.card h3{margin:14px 0 8px;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px}
+.muted{color:var(--mut);font-size:13px}
+.seg{display:flex;background:#ece9f3;border-radius:10px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:transparent;padding:9px 6px;border-radius:8px;font-weight:600;font-size:13px;color:var(--mut)}
+.seg button.on{background:#fff;color:var(--pur);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;font-weight:600;font-size:14px;min-width:58px;text-align:center}
+.chip.on{background:var(--grn);border-color:var(--grn);color:#fff}
+.row{display:flex;gap:10px;align-items:flex-end}
+.row>*{flex:1;min-width:0}
+label.f{display:block;font-size:12px;color:var(--mut);font-weight:600;margin:10px 0 4px}
+input.i,select.i,textarea.i{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 11px;background:#fff;outline:none}
+input.i:focus,select.i:focus,textarea.i:focus{border-color:var(--pur)}
+textarea.i{min-height:70px;resize:vertical}
+.btn{border:0;border-radius:11px;padding:12px 14px;font-weight:700;background:var(--pur);color:#fff;width:100%}
+.btn.g{background:var(--grn)}
+.btn.o{background:#fff;color:var(--pur);border:1.5px solid var(--pur)}
+.btn.sm{padding:8px 11px;width:auto;font-size:13px}
+.btns{display:flex;gap:8px;margin-top:12px}
+.btns .btn{flex:1}
+.sel-item{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px;display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center}
+.sel-item .g{font-weight:700}
+.sel-item .p{text-align:right;font-weight:800;color:var(--grn);font-size:16px}
+.sel-item .d{grid-column:1/-1;display:flex;gap:8px;align-items:center}
+.sel-item .d input{max-width:120px}
+.sel-item .x{border:0;background:none;color:var(--warn);font-weight:700;padding:6px}
+.kv{display:flex;justify-content:space-between;padding:6px 0;border-top:1px dashed var(--line);font-size:14px}
+.kv:first-child{border-top:0}
+.kv b{font-variant-numeric:tabular-nums}
+.kv.tot{font-weight:800;font-size:16px;color:var(--grn);border-top:1.5px solid var(--ink)}
+table.t{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+table.t th,table.t td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right}
+table.t th:first-child,table.t td:first-child{text-align:left}
+table.t th{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.4px}
+table.t tfoot td{font-weight:800;border-top:1.5px solid var(--ink);border-bottom:0}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--grn-l);color:var(--grn)}
+.empty{text-align:center;padding:26px 10px;color:var(--mut)}
+details.card summary{font-weight:700;color:var(--pur-d);cursor:pointer;list-style:none}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary:after{content:"▾";float:right;color:var(--mut)}
+details.card[open] summary:after{content:"▴"}
+nav.bot{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+nav.bot .in{display:flex;max-width:760px;width:100%}
+nav.bot button{flex:1;border:0;background:none;padding:9px 2px 8px;font-size:11px;font-weight:600;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px}
+nav.bot button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+nav.bot button.on{color:var(--pur)}
+.tab{display:none}.tab.on{display:block}
+.docwrap{width:100%;overflow:hidden;background:#e9e7ef;border-radius:12px;padding:0}
+.doc{background:#fff;color:#000;transform-origin:top left}
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(20,15,35,.45);display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheet .pane{background:#fff;width:100%;max-width:760px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom))}
+.sheet h2{margin:0 0 6px;font-size:17px;color:var(--pur-d)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.mrow{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;background:#fff;width:100%;text-align:left}
+.mrow .g{font-weight:700;min-width:78px}
+.mrow .m{flex:1;font-size:12.5px;color:var(--mut);line-height:1.35}
+.mrow .c{font-weight:700;color:var(--grn);font-variant-numeric:tabular-nums}
+.pill.e{background:#fff3d6;color:#9a6400}
+.pill.n{background:#e6eefc;color:#2456b8}
+.chk{display:flex;align-items:center;gap:8px;margin-top:12px;font-weight:600;font-size:14px}
+.chk input{width:20px;height:20px;accent-color:var(--grn)}
+.btn.r{background:#fff;color:var(--warn);border:1.5px solid var(--warn)}
+.savebar{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:25;display:none;justify-content:center;padding:0 10px 8px}
+.savebar.on{display:flex}
+.savebar .in{max-width:740px;width:100%;background:#2a1d4a;color:#fff;border-radius:14px;padding:9px 10px 9px 14px;display:flex;align-items:center;gap:8px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.savebar .in span{flex:1;font-size:13px;font-weight:600}
+.savebar .btn{width:auto;padding:9px 13px;font-size:13px}
+.savebar .btn.o{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#222;color:#fff;padding:9px 14px;border-radius:10px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
+.toast.on{opacity:.95}
+
+/* ---------- Certificate document ---------- */
+.cert{width:1060px;padding:18px;font-family:Arial,Helvetica,sans-serif;font-size:11px}
+.cert table{border-collapse:collapse;width:100%}
+.cert td,.cert th{border:1px solid #000;padding:3px 4px;text-align:center;vertical-align:middle}
+.cert .hd td{border:1px solid #000}
+.cert .title{font-size:17px;font-weight:700}
+.cert .sec{background:#bfbfbf;font-weight:700;font-size:12px}
+.cert .lbl{font-weight:700;text-align:left}
+.cert .mix td{background:#c4d79b;font-weight:700}
+.cert .mix th{background:#fff;font-weight:700;font-size:10.5px}
+.cert .notes td{text-align:left;border:0;padding:1px 4px}
+.cert .small{font-size:10px}
+.cert .red{color:#c00;font-weight:700}
+.cert .logo-l{height:62px}
+.cert .logo-r{height:44px}
+
+/* ---------- Quotation document ---------- */
+.quote{width:794px;padding:34px 48px 30px;font-family:"Times New Roman",Times,serif;font-size:13.5px;line-height:1.38}
+.quote .qhead{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--pur);padding-bottom:8px;margin-bottom:14px}
+.quote .qhead img.l{height:30px}
+.quote .qhead img.r{height:52px}
+.quote table.info{width:100%;border-collapse:collapse;margin-bottom:12px}
+.quote table.info td{border:1px solid #000;padding:5px 8px;font-weight:700}
+.quote table.price{width:78%;margin:10px auto 14px;border-collapse:collapse}
+.quote table.price th,.quote table.price td{border:1px solid #000;padding:6px 8px;text-align:center;font-weight:700}
+.quote table.price th{background:#d9d2e9}
+.quote p{margin:6px 0}
+.quote ol,.quote ul{margin:4px 0 8px;padding-left:22px}
+.quote li{margin:2px 0}
+.quote u{font-weight:700}
+.quote .foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px}
+.quote .foot img{height:86px}
+.quote .sign p{margin:2px 0;font-weight:700}
+
+@media print{
+  @page{margin:8mm}
+  @page land{size:A4 landscape;margin:6mm}
+  body{background:#fff}
+  .app>header,.app main>*:not(.printing),nav.bot,.toast,.noprint{display:none!important}
+  .app{padding:0;max-width:none}
+  main{padding:0}
+  .printing .docwrap{height:auto!important;overflow:visible;background:#fff;border-radius:0}
+  .printing .doc{transform:none!important}
+  .cert-page{page:land;break-after:page}
+  .cert-page:last-child{break-after:auto}
+  .cert{width:100%}
+  .quote{width:100%;padding:0 4mm}
+}
+[hidden]{display:none!important}
+img[src=""]{display:none}
+.topwrap{position:sticky;top:0;z-index:30}
+header.top{position:static;box-shadow:none}
+nav.bot{position:static;border-top:0;border-bottom:1px solid var(--line);padding-bottom:0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+nav.bot button.on{box-shadow:inset 0 -3px 0 var(--pur)}
+.app{padding-bottom:90px}
+.savebar{bottom:env(safe-area-inset-bottom)}
+@media print{.topwrap{display:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topwrap">
+  <header class="top">
+    <img id="hdLogo" src="" alt="">
+    <div><div class="t">Mix &amp; Quote</div><div class="s">Certificate · R.M Cost · Quotation</div></div>
+  </header>
+  <nav class="bot"><div class="in">
+    <button data-tab="grades" class="on"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Grades</button>
+    <button data-tab="cost"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M16 11v6"/></svg>R.M Cost</button>
+    <button data-tab="cert"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg>Certificate</button>
+    <button data-tab="quote"><svg viewBox="0 0 24 24"><path d="M5 4h14v16l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 9h6M9 13h6"/></svg>Quotation</button>
+    <button data-tab="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Admin</button>
+  </div></nav>
+  </div>
+
+  <main>
+    <div class="card noprint" id="setupCard" hidden><h2>First time on this phone</h2>
+      <p class="muted" style="margin-top:0">Load your private setup file (private-setup.json) to add your mix designs, rates, contacts and logos. It stays on this phone.</p>
+      <button class="btn g" id="setupBtn">Load setup file</button></div>
+    <!-- ============ GRADES ============ -->
+    <section class="tab on" id="tab-grades">
+      <div class="card">
+        <h2>1. Pick grades</h2>
+        <div class="seg" id="famSeg"></div>
+        <div class="chips" id="gradeChips"></div>
+        <div class="btns"><button class="btn o sm" id="selAll">Select all in this mix</button><button class="btn o sm" id="selNone">Clear all</button></div>
+      </div>
+
+      <div class="card">
+        <h2>2. Margin</h2>
+        <div class="row">
+          <div>
+            <label class="f">Margin type</label>
+            <div class="seg" id="mModeSeg">
+              <button data-m="rs">₹ per m³</button><button data-m="pct">% of R.M</button>
+            </div>
+          </div>
+          <div style="flex:.8">
+            <label class="f" id="gmLbl">Margin for all grades</label>
+            <input class="i" id="gMargin" type="number" inputmode="decimal" step="any">
+          </div>
+        </div>
+        <label class="f">Round final price</label>
+        <select class="i" id="roundSel">
+          <option value="1">To nearest ₹1</option>
+          <option value="10">Up to next ₹10</option>
+          <option value="50">Up to next ₹50</option>
+          <option value="100">Up to next ₹100</option>
+          <option value="99">Up to price ending in 99</option>
+        </select>
+        <p class="muted" style="margin:10px 0 0">You can type a different margin for any grade below. Leave it blank to use the margin for all grades.</p>
+      </div>
+
+      <div class="card">
+        <h2>Selected grades <span class="pill" id="selCount">0</span></h2>
+        <div id="selList"></div>
+        <div class="btns"><button class="btn o" data-go="cost">See R.M cost</button><button class="btn g" data-go="quote">Make quotation</button></div>
+      </div>
+    </section>
+
+    <!-- ============ COST ============ -->
+    <section class="tab" id="tab-cost">
+      <div id="costCards"></div>
+      <div class="card">
+        <h2>All grades: R.M cost (₹/m³)</h2>
+        <div class="seg" id="famSeg2"></div>
+        <div class="scroll" style="margin-top:10px"><table class="t" id="allCost"></table></div>
+      </div>
+    </section>
+
+    <!-- ============ CERT ============ -->
+    <section class="tab" id="tab-cert">
+      <details class="card noprint" open>
+        <summary>Certificate details</summary>
+        <label class="f">To M/s</label><input class="i" data-c="to">
+        <label class="f">Project</label><input class="i" data-c="project">
+        <label class="f">Kind Atten. Mr.</label><input class="i" data-c="atten">
+        <div class="row">
+          <div><label class="f">Test Certificate No.</label><input class="i" data-c="no"></div>
+          <div><label class="f">Date</label><input class="i" type="date" data-c="date"></div>
+        </div>
+        <label class="f">Grades on certificate</label>
+        <div class="seg" id="certScope">
+          <button data-s="sel">Selected grades</button><button data-s="all">All grades of the mix</button>
+        </div>
+        <p class="muted" style="margin:8px 0 0">One certificate page per mix type (OPFA, OPC, SCC).</p>
+      </details>
+      <div class="btns noprint" style="margin:0 0 12px"><button class="btn g" data-pdf="cert">Download PDF</button><button class="btn o" data-share="cert" hidden>Share</button><button class="btn o" data-print="cert">Print</button></div>
+      <div class="printing-slot" id="certOut"></div>
+    </section>
+
+    <!-- ============ QUOTE ============ -->
+    <section class="tab" id="tab-quote">
+      <details class="card noprint" open>
+        <summary>Quotation details</summary>
+        <div class="row">
+          <div><label class="f">Quotation No.</label><input class="i" data-q="no"></div>
+          <div><label class="f">Date</label><input class="i" type="date" data-q="date"></div>
+        </div>
+        <label class="f">Project name</label><input class="i" data-q="project">
+        <label class="f">Site address</label><input class="i" data-q="site">
+        <label class="f">Contact person (after "Mr.")</label><input class="i" data-q="contact">
+      </details>
+      <div class="card noprint" id="quoteSummary"></div>
+      <div class="card noprint">
+        <h2>Extra notes for this quotation <span class="pill" id="qnLock">🔒 Admin only</span></h2>
+        <div id="qNotesList"></div>
+        <div id="qNoteAdd" style="display:none">
+          <label class="f">New note</label><textarea class="i" id="qNoteText" placeholder="e.g. Rates valid for minimum 500 cum per month."></textarea>
+          <div class="btns"><button class="btn o" id="qNoteCancel">Cancel</button><button class="btn g" id="qNoteSave">Add to quotation</button></div>
+        </div>
+        <div class="btns" id="qNoteBtns"><button class="btn o" id="qNoteNew">+ Add note (needs admin PIN)</button></div>
+      </div>
+      <div class="btns noprint" style="margin:0 0 12px"><button class="btn g" data-pdf="quote">Download PDF</button><button class="btn o" data-share="quote" hidden>Share</button><button class="btn o" data-print="quote">Print</button></div>
+      <div class="printing-slot" id="quoteOut"></div>
+    </section>
+
+    <!-- ============ SETTINGS ============ -->
+    <section class="tab" id="tab-set">
+      <div class="card">
+        <h2>Saving</h2>
+        <label class="chk" style="margin-top:0"><input type="checkbox" id="autoSave"> Save changes automatically</label>
+        <p class="muted" style="margin:8px 0 0" id="saveInfo"></p>
+        <div class="btns"><button class="btn o" id="discardBtn">Discard changes</button><button class="btn g" id="saveBtn">Save changes</button></div>
+      </div>
+      <div class="card">
+        <h2>Mix designs</h2>
+        <p class="muted" style="margin-top:0">Tap a grade to change its quantities (kg/m³), or add a new grade. Changes show up straight away in R.M cost, the certificate and the quotation.</p>
+        <div class="seg" id="famSeg3"></div>
+        <div id="mixList"></div>
+        <div class="btns"><button class="btn g" id="addMix">+ Add new grade</button></div>
+        <div class="btns"><button class="btn r sm" id="resetMixes">Reset all mix designs to original</button></div>
+      </div>
+      <div class="card">
+        <h2>Raw material rates (₹ per kg)</h2>
+        <p class="muted" style="margin-top:0">Set A, B and C are the three rate rows on your cost sheet. Each grade uses one set; change it on the R.M Cost tab.</p>
+        <div class="scroll"><table class="t" id="rateTbl"></table></div>
+      </div>
+      <div class="card">
+        <h2>Quotation notes (on every quotation)</h2>
+        <p class="muted" style="margin-top:0">Add, change, reorder or remove notes. You can use {gst}, {linePump}, {boomPump} and {valid}. They are filled in from the values set below.</p>
+        <div id="stdNotes"></div>
+        <div class="btns"><button class="btn g" id="stdAdd">+ Add note</button><button class="btn r sm" id="stdReset">Reset notes</button></div>
+      </div>
+      <details class="card">
+        <summary>Quotation notes &amp; signatory</summary>
+        <div class="row">
+          <div><label class="f">GST %</label><input class="i" type="number" data-s="gst"></div>
+          <div><label class="f">Valid for (days)</label><input class="i" type="number" data-s="valid"></div>
+        </div>
+        <div class="row">
+          <div><label class="f">Line pump ₹/cum</label><input class="i" type="number" data-s="linePump"></div>
+          <div><label class="f">Boom pump ₹/cum</label><input class="i" type="number" data-s="boomPump"></div>
+        </div>
+        <label class="f">Quality contact (name)</label><input class="i" data-s="qName">
+        <div class="row">
+          <div><label class="f">Quality contact phone</label><input class="i" data-s="qPhone"></div>
+          <div><label class="f">Designation</label><input class="i" data-s="qDesig"></div>
+        </div>
+        <div class="row">
+          <div><label class="f">Operations contact</label><input class="i" data-s="oName"></div>
+          <div><label class="f">Phone</label><input class="i" data-s="oPhone"></div>
+        </div>
+        <label class="f">Signed by (name)</label><input class="i" data-s="sName">
+        <div class="row">
+          <div><label class="f">Contact</label><input class="i" data-s="sPhone"></div>
+          <div><label class="f">Email</label><input class="i" data-s="sEmail"></div>
+        </div>
+        <label class="f">Company name on quotation</label><input class="i" data-s="company">
+      </details>
+      <details class="card">
+        <summary>Certificate materials &amp; signatory</summary>
+        <label class="f">Certificate title</label><input class="i" data-s="cTitle">
+        <label class="f">Cementitious source</label><input class="i" data-s="cSrc">
+        <label class="f">Water source</label><input class="i" data-s="wSrc">
+        <div class="row">
+          <div><label class="f">20 mm source</label><input class="i" data-s="src20"></div>
+          <div><label class="f">10 mm source</label><input class="i" data-s="src10"></div>
+        </div>
+        <div class="row">
+          <div><label class="f">Natural sand source</label><input class="i" data-s="srcNS"></div>
+          <div><label class="f">M-Sand source</label><input class="i" data-s="srcMS"></div>
+        </div>
+        <div class="row">
+          <div><label class="f">Admixture source</label><input class="i" data-s="admSrc"></div>
+          <div><label class="f">Specific gravity</label><input class="i" data-s="admSG"></div>
+        </div>
+        <div class="row">
+          <div><label class="f">Admixture product 1</label><input class="i" data-s="adm1"></div>
+          <div><label class="f">Admixture product 2</label><input class="i" data-s="adm2"></div>
+        </div>
+        <div class="row">
+          <div><label class="f">Admixture type</label><input class="i" data-s="admType"></div>
+          <div><label class="f">Dosage</label><input class="i" data-s="admDose"></div>
+        </div>
+        <div class="row">
+          <div><label class="f">Signatory</label><input class="i" data-s="cSign"></div>
+          <div><label class="f">Designation</label><input class="i" data-s="cDesig"></div>
+        </div>
+        <label class="f">Plant address</label><textarea class="i" data-s="plant"></textarea>
+        <label class="f">Plant contact</label><input class="i" data-s="cPhone">
+      </details>
+      <div class="card">
+        <h2>Backup &amp; share</h2>
+        <p class="muted" style="margin-top:0">Save all mix designs, rates and details to a file. Load that file on another phone to copy the same setup there.</p>
+        <div class="btns"><button class="btn o" id="expBtn">Download backup</button><button class="btn o" id="impBtn">Load backup</button></div>
+        <input type="file" id="impFile" accept=".json,application/json" style="display:none">
+      </div>
+      <div class="card">
+        <h2>Admin PIN</h2>
+        <p class="muted" style="margin-top:0">If you set a PIN, the Admin tab asks for it before anyone can make changes. Leave it blank to turn it off. This only stops casual changes on this phone. It is not real security.</p>
+        <input class="i" data-s="pin" type="password" inputmode="numeric" placeholder="No PIN set">
+      </div>
+      <button class="btn o" id="resetAll">Reset all rates &amp; details to defaults</button>
+    </section>
+  </main>
+
+
+</div>
+<div class="toast" id="toast"></div>
+<div class="savebar" id="saveBar"><div class="in"><span>You have unsaved changes</span><button class="btn o" id="sbDiscard">Discard</button><button class="btn g" id="sbSave">Save</button></div></div>
+<div class="sheet" id="leaveSheet"><div class="pane">
+  <h2>Save your Admin changes?</h2>
+  <p class="muted">You changed rates, details or notes and haven't saved yet.</p>
+  <div class="btns"><button class="btn r" id="lvDiscard">Discard</button><button class="btn g" id="lvSave">Save &amp; continue</button></div>
+  <div class="btns"><button class="btn o" id="lvStay">Stay in Admin</button></div>
+</div></div>
+<div class="sheet" id="mixSheet"><div class="pane" id="mixPane"></div></div>
+<div class="sheet" id="pinSheet"><div class="pane">
+  <h2>Enter admin PIN</h2>
+  <input class="i" id="pinIn" type="password" inputmode="numeric" autocomplete="off">
+  <div class="btns"><button class="btn o" id="pinCancel">Cancel</button><button class="btn g" id="pinOk">Unlock</button></div>
+</div></div>
+
+<script src="../vendor/jspdf.umd.min.js"></script>
+<script src="../vendor/html2canvas.min.js"></script>
+<script>
+(function(){
+"use strict";
+/* Company data is not in this code. It comes from the private setup file. */
+var BASE_LS="rdc_quote_base";
+function readBase(){try{var b=JSON.parse(localStorage.getItem(BASE_LS)||"null");if(b&&b.app==="rdc-mixquote")return b;}catch(e){}return window.PRESET||{};}
+var BASE=readBase();
+function safeImg(s){return /^data:image\/(png|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(s||"")?s:"";}
+var IMG_TRUCK=safeImg((BASE.img||{}).truck);
+var IMG_LOGO=safeImg((BASE.img||{}).logo);
+var IMG_GPTW=safeImg((BASE.img||{}).badge);
+
+/* ---------- Master data (from your mix sheets) ---------- */
+var KEYS=["cem","fa","ms","a10","a20","sand","water","adm"];
+var NAMES={cem:"Cement",fa:"Flyash",ms:"Microsilica",a10:"10 mm",a20:"20 mm",sand:"Sand",water:"Water",adm:"Admixture"};
+var ZERO={cem:0,fa:0,ms:0,a10:0,a20:0,sand:0,water:0,adm:0};
+var DEF_RATES={};["A","B","C"].forEach(function(x){DEF_RATES[x]=Object.assign({},ZERO,(BASE.rates||{})[x]||{});});
+var FAMS=[
+  {k:"OPFA",name:"OPFA",long:"OPC + PFA",type:"OPC+PFA",col:"OPC+PFA+MS (Kg)"},
+  {k:"OPC", name:"OPC", long:"OPC only", type:"OPC",col:"OPC+MS (Kg)"},
+  {k:"SCC", name:"OPFA SCC",long:"OPC + PFA, self-compacting",type:"OPC+PFA",col:"OPC+PFA+MS (Kg)"}
+];
+var DEF_MIXES=JSON.parse(JSON.stringify(Array.isArray(BASE.mixes)?BASE.mixes:[]));
+var DEF_BYID={};DEF_MIXES.forEach(function(m){DEF_BYID[m.id]=m;});
+var MIXES=[],BYID={};
+function gnum(g){var n=parseFloat(String(g).replace(/[^0-9.]/g,""));return isFinite(n)?n:999;}
+function rebuild(){var fo={OPFA:0,OPC:1,SCC:2};
+  MIXES.sort(function(a,b){return (fo[a.fam]-fo[b.fam])||(gnum(a.grade)-gnum(b.grade))||((a.scc?1:0)-(b.scc?1:0));});
+  BYID={};MIXES.forEach(function(m){BYID[m.id]=m;});}
+
+var DEF_SET=Object.assign({
+  gst:18,valid:15,linePump:0,boomPump:0,qName:"",qPhone:"",qDesig:"",oName:"",oPhone:"",
+  sName:"",sPhone:"",sEmail:"",company:"",cTitle:"Concrete Mix Design Certificate",
+  cSrc:"",wSrc:"",src20:"",src10:"",srcNS:"",srcMS:"",admSrc:"",admSG:"",adm1:"",adm2:"",admType:"",admDose:"",
+  cSign:"",cDesig:"",plant:"",cPhone:"",pin:"",cCertNo:"",
+  notes:["The Above-mentioned prices are exclusive of GST @ {gst}%.",
+    "Pumping charges excluded @ Rs {linePump} per cum for line pump and Rs {boomPump} per cum for Boom Pump.",
+    "Offer Valid for {valid} days."]
+},BASE.set||{});
+
+/* ---------- State ---------- */
+function today(){var d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10);}
+function clone(o){return JSON.parse(JSON.stringify(o));}
+var S={
+  fam:"OPFA",fam2:"OPFA",fam3:"OPFA",autoSave:false,savedAt:"",tab:"grades",
+  rates:clone(DEF_RATES),rsOver:{},
+  mixes:clone(DEF_MIXES),
+  sel:[],marg:{},gMargin:BASE.gMargin||0,mMode:"rs",round:"1",
+  set:clone(DEF_SET),
+  q:{no:"",date:today(),project:"",site:"",contact:"",notes:[]},
+  c:{to:"",project:"",atten:"",no:(BASE.set||{}).cCertNo||"",date:today()},
+  certScope:"sel"
+};
+var LS="rdc_mixquote_v1";
+try{var saved=JSON.parse(localStorage.getItem(LS)||"null");
+  if(saved){for(var k in saved){if(k in S)S[k]=saved[k];}
+    S.set=Object.assign(clone(DEF_SET),saved.set||{});
+    ["A","B","C"].forEach(function(x){S.rates[x]=Object.assign(clone(DEF_RATES[x]),(saved.rates||{})[x]||{});});
+  }}catch(e){}
+if(!Array.isArray(S.mixes)||!S.mixes.length)S.mixes=clone(DEF_MIXES);
+MIXES=S.mixes;rebuild();
+S.sel=(S.sel||[]).filter(function(id){return BYID[id];});
+var adminSnap=null,dirty=false;
+var save=function(){var o=S;
+  if(dirty&&adminSnap){o=Object.assign({},S,{rates:adminSnap.rates,set:adminSnap.set,rsOver:adminSnap.rsOver});}
+  try{localStorage.setItem(LS,JSON.stringify(o));}catch(e){}};
+
+/* ---------- Helpers ---------- */
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function num(v){var n=parseFloat(v);return isFinite(n)?n:0;}
+function inr(n,d){d=d||0;return Number(n).toLocaleString("en-IN",{minimumFractionDigits:d,maximumFractionDigits:d});}
+function famOf(k){return FAMS.filter(function(f){return f.k===k;})[0];}
+function rsOf(m){return S.rsOver[m.id]||m.rs;}
+function rmCost(m){var r=S.rates[rsOf(m)],t=0;KEYS.forEach(function(k){t+=m[k]*num(r[k]);});return t;}
+function marginOf(m){var v=S.marg[m.id];var mv=(v===undefined||v===""||v===null)?num(S.gMargin):num(v);
+  return S.mMode==="pct"?rmCost(m)*mv/100:mv;}
+function roundP(x){var r=S.round;
+  if(r==="1")return Math.round(x);
+  if(r==="99"){var c=Math.ceil(x);var base=Math.floor(c/100)*100+99;return base>=c?base:base+100;}
+  var s=num(r);return Math.ceil(x/s)*s;}
+function priceOf(m){return roundP(rmCost(m)+marginOf(m));}
+function qLabel(m){return m.scc&&m.fam!=="OPC"?m.grade:(m.grade+" "+m.fam);}
+function toast(t){var el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.remove("on");},1600);}
+function ord(n){var s=["th","st","nd","rd"],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0]);}
+var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function dQuote(iso){if(!iso)return "";var p=iso.split("-");return ord(+p[2])+"-"+MON[+p[1]-1]+"-"+p[0];}
+function dCert(iso){if(!iso)return "";var p=iso.split("-");return p[2]+"-"+p[1]+"-"+p[0];}
+function selMixes(){return S.sel.map(function(id){return BYID[id];}).filter(Boolean);}
+
+/* ---------- Tabs ---------- */
+function go(t){
+  if(S.tab==="set"&&t!=="set"&&dirty){leaveTo=t;$("#leaveSheet").classList.add("on");return;}
+  if(t==="set"&&S.tab!=="set"){dirty=false;snap();}
+  if(t==="set"&&needPin()){pinNext=function(){go("set");};$("#pinSheet").classList.add("on");setTimeout(function(){$("#pinIn").focus();},50);return;}
+  S.tab=t;$$(".tab").forEach(function(s){s.classList.toggle("on",s.id==="tab-"+t);});
+  $$("nav.bot button").forEach(function(b){b.classList.toggle("on",b.dataset.tab===t);});
+  window.scrollTo(0,0);renderTab();save();}
+$$("nav.bot button").forEach(function(b){b.onclick=function(){go(b.dataset.tab);};});
+$$("[data-go]").forEach(function(b){b.onclick=function(){go(b.dataset.go);};});
+
+/* ---------- Grades tab ---------- */
+function segFam(el,key,cb){
+  el.innerHTML=FAMS.map(function(f){return '<button data-f="'+f.k+'" class="'+(S[key]===f.k?"on":"")+'">'+f.name+'</button>';}).join("");
+  $$("button",el).forEach(function(b){b.onclick=function(){S[key]=b.dataset.f;save();cb();};});
+}
+function renderGrades(){
+  segFam($("#famSeg"),"fam",renderGrades);
+  $("#gradeChips").innerHTML=MIXES.filter(function(m){return m.fam===S.fam;}).map(function(m){
+    return '<button class="chip'+(S.sel.indexOf(m.id)>=0?" on":"")+'" data-id="'+esc(m.id)+'">'+esc(m.grade)+'</button>';}).join("");
+  $$("#gradeChips .chip").forEach(function(c){c.onclick=function(){var i=S.sel.indexOf(c.dataset.id);
+    if(i>=0)S.sel.splice(i,1);else S.sel.push(c.dataset.id);save();renderGrades();};});
+  $$("#mModeSeg button").forEach(function(b){b.classList.toggle("on",b.dataset.m===S.mMode);
+    b.onclick=function(){S.mMode=b.dataset.m;save();renderGrades();};});
+  $("#gmLbl").textContent=S.mMode==="pct"?"Margin % for all grades":"₹/m³ for all grades";
+  var gm=$("#gMargin");if(document.activeElement!==gm)gm.value=S.gMargin;
+  $("#roundSel").value=S.round;
+  var list=selMixes();
+  $("#selCount").textContent=list.length;
+  if(!list.length){$("#selList").innerHTML='<div class="empty">Tap grades above to add them.</div>';return;}
+  $("#selList").innerHTML=list.map(function(m){
+    var v=S.marg[m.id];v=(v===undefined||v===null)?"":v;
+    return '<div class="sel-item" data-id="'+esc(m.id)+'">'+
+      '<div><div class="g">'+esc(qLabel(m))+'</div><div class="muted">R.M ₹'+inr(rmCost(m))+' + margin ₹'+inr(marginOf(m))+'</div></div>'+
+      '<div class="p">₹'+inr(priceOf(m))+'</div>'+
+      '<div class="d"><span class="muted">Margin '+(S.mMode==="pct"?"%":"₹")+'</span><input class="i mi" type="number" inputmode="decimal" step="any" placeholder="'+esc(S.gMargin)+'" value="'+esc(v)+'">'+
+      '<span style="flex:1"></span><button class="x">Remove</button></div></div>';}).join("");
+  $$("#selList .sel-item").forEach(function(row){
+    var id=row.dataset.id;
+    $(".mi",row).oninput=function(e){S.marg[id]=e.target.value;save();updateSelRow(row,BYID[id]);};
+    $(".x",row).onclick=function(){S.sel.splice(S.sel.indexOf(id),1);save();renderGrades();};
+  });
+}
+function updateSelRow(row,m){$(".p",row).textContent="₹"+inr(priceOf(m));
+  $(".muted",row).textContent="R.M ₹"+inr(rmCost(m))+" + margin ₹"+inr(marginOf(m));}
+$("#gMargin").oninput=function(e){S.gMargin=e.target.value;save();
+  $$("#selList .sel-item").forEach(function(r){updateSelRow(r,BYID[r.dataset.id]);});
+  $$("#selList .mi").forEach(function(i){i.placeholder=S.gMargin;});};
+$("#roundSel").onchange=function(e){S.round=e.target.value;save();renderGrades();};
+$("#selAll").onclick=function(){MIXES.forEach(function(m){if(m.fam===S.fam&&S.sel.indexOf(m.id)<0)S.sel.push(m.id);});save();renderGrades();};
+$("#selNone").onclick=function(){S.sel=[];save();renderGrades();};
+
+/* ---------- Cost tab ---------- */
+function renderCost(){
+  var list=selMixes();
+  var html=list.length?"":'<div class="card empty">No grades selected yet. Pick grades on the <b>Grades</b> tab, or use the table below.</div>';
+  list.forEach(function(m){
+    var r=S.rates[rsOf(m)],rows="",tot=0;
+    KEYS.forEach(function(k){if(!m[k])return;var a=m[k]*num(r[k]);tot+=a;
+      rows+='<tr><td>'+NAMES[k]+'</td><td>'+inr(m[k],k==="adm"?2:0)+'</td><td>'+num(r[k])+'</td><td>'+inr(a,2)+'</td></tr>';});
+    var mg=marginOf(m),bin=m.cem+m.fa+m.ms;
+    html+='<div class="card"><h2 style="display:flex;justify-content:space-between;align-items:center">'+esc(qLabel(m))+
+      '<select class="i rsel" data-id="'+esc(m.id)+'" style="width:auto;padding:5px 8px;font-size:13px">'+
+      ["A","B","C"].map(function(x){return '<option value="'+x+'"'+(rsOf(m)===x?" selected":"")+'>Rate set '+x+' (adm ₹'+num(S.rates[x].adm)+')</option>';}).join("")+
+      '</select></h2>'+
+      '<div class="muted" style="margin:-4px 0 8px">Cementitious '+bin+' kg · w/c '+(m.water/bin).toFixed(2)+'</div>'+
+      '<div class="scroll"><table class="t"><thead><tr><th>Material</th><th>Kg/m³</th><th>₹/kg</th><th>₹</th></tr></thead><tbody>'+rows+
+      '</tbody><tfoot><tr><td>R.M cost</td><td></td><td></td><td>'+inr(tot,2)+'</td></tr></tfoot></table></div>'+
+      '<div style="margin-top:8px"><div class="kv"><span>R.M cost</span><b>₹'+inr(tot)+'</b></div>'+
+      '<div class="kv"><span>Margin'+(S.mMode==="pct"?" ("+(S.marg[m.id]!==undefined&&S.marg[m.id]!==""?S.marg[m.id]:S.gMargin)+"%)":"")+'</span><b>₹'+inr(mg)+'</b></div>'+
+      '<div class="kv tot"><span>Quote price</span><b>₹'+inr(priceOf(m))+' /m³</b></div></div></div>';
+  });
+  $("#costCards").innerHTML=html;
+  $$(".rsel").forEach(function(s){s.onchange=function(){var m=BYID[s.dataset.id];
+    if(s.value===m.rs)delete S.rsOver[m.id];else S.rsOver[m.id]=s.value;save();renderCost();};});
+  segFam($("#famSeg2"),"fam2",renderCost);
+  var all=MIXES.filter(function(m){return m.fam===S.fam2;});
+  $("#allCost").innerHTML='<thead><tr><th>Grade</th><th>Cem</th><th>FA</th><th>MS</th><th>Set</th><th>R.M ₹</th><th>Quote ₹</th></tr></thead><tbody>'+
+    all.map(function(m){return '<tr><td><b>'+esc(m.grade)+'</b></td><td>'+m.cem+'</td><td>'+m.fa+'</td><td>'+m.ms+'</td><td>'+rsOf(m)+'</td><td>'+inr(rmCost(m))+'</td><td><b>'+inr(priceOf(m))+'</b></td></tr>';}).join("")+'</tbody>';
+}
+
+/* ---------- Certificate ---------- */
+function certPage(famK,list){
+  var f=famOf(famK),st=S.set,c=S.c;
+  var rows=list.map(function(m){
+    var bin=m.cem+m.fa+m.ms;
+    var parts=[m.cem];if(m.fa)parts.push(m.fa);if(m.ms)parts.push(m.ms);
+    var maxA=m.maxAgg||(m.a20>0?20:10);
+    return '<tr class="mix"><td>'+esc(m.grade.replace(/^M5$/,"M05"))+'</td><td>'+f.type+'</td><td>Manual / Pump</td><td>'+esc(m.slump||(m.scc?"650±50":"175±25"))+'</td>'+
+      '<td>'+bin+'</td><td>'+parts.join("+")+'</td><td>'+m.a10+'</td><td>'+m.a20+'</td><td>'+m.sand+'</td>'+
+      '<td>'+esc(st.admType)+'</td><td>'+esc(st.admDose)+'</td><td>'+m.water+'</td><td>'+maxA+'</td></tr>';}).join("");
+  return '<div class="cert-page"><div class="docwrap"><div class="doc cert">'+
+  '<table class="hd"><tr>'+
+   '<td rowspan="3" style="width:110px"><img class="logo-l" src="'+IMG_GPTW+'" alt=""></td>'+
+   '<td colspan="3" class="title">'+esc(st.cTitle)+'</td>'+
+   '<td rowspan="3" style="width:150px"><img class="logo-r" src="'+IMG_LOGO+'" alt=""><br><img src="'+IMG_TRUCK+'" style="height:34px" alt=""></td></tr>'+
+   '<tr><td class="lbl" style="width:38%">To:- M/s '+esc(c.to)+'</td><td class="lbl" colspan="2">Project : '+esc(c.project)+'</td></tr>'+
+   '<tr><td class="lbl">Kind Atta. Mr. '+esc(c.atten)+'</td><td class="lbl">Test Certificate No.:- '+esc(c.no)+'</td><td class="lbl" style="width:150px">Date: '+dCert(c.date)+'</td></tr>'+
+  '</table>'+
+  '<table style="margin-top:-1px"><tr><td colspan="9" class="sec">Materials</td></tr>'+
+   '<tr><th rowspan="2" style="width:13%">Cementitious Source</th><th rowspan="2" style="width:9%">Water Source</th><th colspan="3">Aggregate &amp; Source</th><th colspan="4">Admixtures, Source &amp; properties</th></tr>'+
+   '<tr><th>Size</th><th>Type</th><th>Source Of Material</th><th>Source</th><th>Product Name</th><th>Avg Specific gravity</th><th>Type</th></tr>'+
+   '<tr><td rowspan="4">'+esc(st.cSrc)+'</td><td rowspan="4">'+esc(st.wSrc)+'</td><td>20MM</td><td>Coarse Aggregate</td><td>'+esc(st.src20)+'</td><td>'+esc(st.admSrc)+'</td><td>'+esc(st.adm1)+'</td><td>'+esc(st.admSG)+'</td><td>PCE</td></tr>'+
+   '<tr><td>10MM</td><td>Coarse Aggregate</td><td>'+esc(st.src10)+'</td><td>'+(st.adm2?esc(st.admSrc):"")+'</td><td>'+esc(st.adm2)+'</td><td>'+(st.adm2?esc(st.admSG):"")+'</td><td>'+(st.adm2?"PCE":"")+'</td></tr>'+
+   '<tr><td>Natural Sand</td><td>Fine Aggregate</td><td>'+esc(st.srcNS)+'</td><td></td><td></td><td></td><td></td></tr>'+
+   '<tr><td>M/SAND</td><td>Fine Aggregate</td><td>'+esc(st.srcMS)+'</td><td></td><td></td><td></td><td></td></tr>'+
+  '</table>'+
+  '<table style="margin-top:-1px"><tr><td colspan="13" class="sec">Mix Details</td></tr>'+
+   '<tr class="mix"><th colspan="4">Mix Description</th><th colspan="5">Mix Design</th><th colspan="2">Admixture</th><th rowspan="3">Design Water (free)</th><th rowspan="3">Maximum Size Of Aggregate (MM)</th></tr>'+
+   '<tr class="mix"><th rowspan="2">Grade Of Concrete</th><th rowspan="2">Cementitious Type</th><th rowspan="2">Mode Of Supply</th><th rowspan="2">Average Slump / Flow at site (MM)</th><th rowspan="2">Cementitious Content (Kg)</th><th rowspan="2">'+f.col+'</th><th colspan="3">Aggregate</th><th rowspan="2">Type</th><th rowspan="2">Dosage (Kg)</th></tr>'+
+   '<tr class="mix"><th>10 mm (Kg)</th><th>20 mm (Kg)</th><th>Fine Agg. (Kg)</th></tr>'+rows+
+  '</table>'+
+  '<table class="notes" style="margin-top:4px"><tr><td style="width:46px;font-weight:700;vertical-align:top">Note:-</td><td>'+
+   '1. The above mix proportion are based on concrete performance observed at the time of submission of this certificate of Mix Design.<br>'+
+   '2. The proportions &amp; the quantities of constituent materials may change in future based on the performance, observations and/or routine revisions in mix design.<br>'+
+   '3. The above concrete mixes are designed to confirm with acceptance criteria for compressive strength of concrete as per IS 456-2000 (Amendment no.3, August 2007).<br>'+
+   '4. The sampling and testing of concrete specimens shall be as per guidelines of IS 4926-2003, IS 1199-1959 (Reaffirmed 1999) &amp; IS 516-1959 (Reaffirmed 1999).<br>'+
+   '5. The actual dosage of chemical admixture will be finalized upon the base of trail mix, before the supply.</td></tr></table>'+
+  '<table style="margin-top:4px"><tr>'+
+   '<td style="width:32%;text-align:left;vertical-align:top"><b>PLANT ADDRESS FOR SUPPLIES :-</b><br><br>'+esc(st.plant)+'<br><br><b>Contact :-</b> <span class="red">'+esc(st.cPhone)+'</span></td>'+
+   '<td style="text-align:left;vertical-align:top" class="small">The methods of placing, finishing, compaction and curing of concrete adopted at site significantly influence the quality of in-situ concrete. It is, therefore, imperative that proper methods, procedures and controls are exercised while handling the concrete at site.</td>'+
+   '<td style="width:30%;vertical-align:bottom"><br><br><b>'+esc(st.cSign)+'</b><br><br><b>'+esc(st.cDesig)+'</b></td></tr>'+
+   '<tr><td colspan="3" class="small" style="text-align:left">CAUTION : Cement and concrete contain lime and other chemicals which can cause irritation, dermatitis and burning. To avoid harm to skin, minimize contact with wet concrete and wear suitable protective clothing. Whenever contact occurs (whether directly or through saturated clothing), wash thoroughly. In case of irritation or burns, consult a doctor immediately.</td></tr>'+
+  '</table></div></div></div>';
+}
+function renderCert(){
+  $$("[data-c]").forEach(function(i){if(document.activeElement!==i)i.value=S.c[i.dataset.c]||"";});
+  $$("#certScope button").forEach(function(b){b.classList.toggle("on",b.dataset.s===S.certScope);});
+  var groups=[];
+  FAMS.forEach(function(f){
+    var list=S.certScope==="all"?MIXES.filter(function(m){return m.fam===f.k;})
+      :selMixes().filter(function(m){return m.fam===f.k;});
+    if(S.certScope==="all"&&f.k!==S.fam)list=[];
+    list.sort(function(a,b){return MIXES.indexOf(a)-MIXES.indexOf(b);});
+    if(list.length)groups.push(certPage(f.k,list));
+  });
+  $("#certOut").innerHTML=groups.length?groups.join('<div style="height:12px"></div>'):
+    '<div class="card empty">'+(S.certScope==="all"?"":"No grades selected. Pick grades on the Grades tab, or switch to <b>All grades of the mix</b>.")+'</div>';
+  fitDocs();
+}
+$$("[data-c]").forEach(function(i){i.oninput=function(){S.c[i.dataset.c]=i.value;save();renderCert();};});
+$$("#certScope button").forEach(function(b){b.onclick=function(){S.certScope=b.dataset.s;save();renderCert();};});
+
+/* ---------- Quotation ---------- */
+function renderQuote(){
+  $$("[data-q]").forEach(function(i){if(document.activeElement!==i)i.value=S.q[i.dataset.q]||"";});
+  var list=selMixes(),st=S.set,q=S.q;
+  renderQNotes();
+  $("#quoteSummary").innerHTML='<h2>Price build-up (not shown to customer)</h2>'+(list.length?
+    '<div class="scroll"><table class="t"><thead><tr><th>Grade</th><th>R.M</th><th>Margin</th><th>Price</th></tr></thead><tbody>'+
+    list.map(function(m){return '<tr><td><b>'+esc(qLabel(m))+'</b></td><td>'+inr(rmCost(m))+'</td><td>'+inr(marginOf(m))+'</td><td><b>'+inr(priceOf(m))+'</b></td></tr>';}).join("")+
+    '</tbody></table></div>':'<div class="empty">No grades selected. Pick grades and margin on the Grades tab.</div>');
+  var rows=list.map(function(m){return '<tr><td>'+esc(qLabel(m))+'</td><td>'+m.cem+'</td><td>'+m.fa+'</td>'+
+    (hasMS?'<td>'+m.ms+'</td>':'')+'<td>'+priceOf(m)+'/-</td></tr>';});
+  var hasMS=list.some(function(m){return m.ms>0;});
+  rows=list.map(function(m){return '<tr><td>'+esc(qLabel(m))+'</td><td>'+m.cem+'</td><td>'+m.fa+'</td>'+
+    (hasMS?'<td>'+m.ms+'</td>':'')+'<td>'+priceOf(m)+'/-</td></tr>';}).join("");
+  $("#quoteOut").innerHTML='<div class="docwrap"><div class="doc quote">'+
+   '<div class="qhead"><img class="l" src="'+IMG_LOGO+'" alt="RDC Concrete"><img class="r" src="'+IMG_TRUCK+'" alt=""></div>'+
+   '<table class="info"><tr><td>Quotation No. : '+esc(q.no)+'</td><td style="width:34%">Date : '+dQuote(q.date)+'</td></tr>'+
+   '<tr><td colspan="2">Projects Name : '+esc(q.project)+'</td></tr>'+
+   '<tr><td colspan="2">Site Address : '+esc(q.site)+'</td></tr>'+
+   '<tr><td colspan="2">Contact Person : Mr. '+esc(q.contact)+'</td></tr></table>'+
+   '<p><b>Dear Sir,</b></p>'+
+   '<p>This has reference to your inquiry regarding the supply of RMC to the above Project. Please find below our quotation for the supply of products.</p>'+
+   '<table class="price"><tr><th>Grade</th><th>Cement</th><th>Flyash</th>'+(hasMS?'<th>Microsilica</th>':'')+'<th>Price Rs/M3</th></tr>'+
+   (rows||'<tr><td colspan="'+(hasMS?5:4)+'" style="font-weight:400;color:#888">Select grades on the Grades tab</td></tr>')+'</table>'+
+   notesHtml()+
+   '<p><u>Terms &amp; Conditions:-</u></p><ol>'+
+   '<li>The first point of contact for communication relating to quality shall be <b>'+esc(st.qName)+' ('+esc(st.qPhone)+')</b> '+esc(st.qDesig)+'; the next point of contact for communication relating to operation shall be <b>'+esc(st.oName)+' ('+esc(st.oPhone)+')</b> Operation incharge.'+
+    '<ul><li>Quoted prices are based on full loads when delivered.</li>'+
+    '<li>This quotation is valid for '+esc(st.valid)+' days from the date of this quotation and supersedes all previous quotations to the above project. Payment Terms are 100% advance through DD/RTGS.</li>'+
+    '<li>Our standard Terms and Conditions of sale are printed on the reverse.</li>'+
+    '<li>No Staff is authorized to amend our Standard Terms and Conditions of Sale.</li>'+
+    '<li>It is requested to issue a formal PO to facilitate supplies, account reconciliations and to meet our quality assurance procedures.</li>'+
+    '<li>Cube casted by our person &amp; tested at our lab are valid and final binding on us.</li>'+
+    '<li>All the measurements shall be based on quantity mentioned in the DC &amp; not site measurement or in line with the drawings.</li>'+
+    '<li>Proof of delivery shall be based on signed DC\'S by client and that shall be final.</li></ul></li>'+
+   '<li><u>Quantity Verification:-</u> Quantity can be verified by yield test at RDC plant only. You are requested to witness the yield test at RDC plant one day prior to date of supply or on the day of supply. No deduction will be accepted for quantity shortage based on site measurement.</li>'+
+   '<li><u>Shrinkage Cracks:-</u> Shrinkage cracks develop due to faster evaporation of moisture from concrete. Shrinkage is a basic property of hydrating cement and plastic shrinkage is and not due to any deficiency in concrete making material or processing of concrete. High wind speed has a pronounced effect on evaporation of water and subsequent cracking. This is aggravated by high temperature, the conditions as prevalent during summer months.</li>'+
+   '<li><u>Prevention of shrinkage cracks:-</u> Cover the slab with Hessian cloth within 30 minutes of finishing and start sprinkling water with light showers. Cover the slab with ordinary blue plastic sheet or tarpaulin within 15 minutes after compacting and finishing. Some weights or stones may be kept on the top of the sheet to prevent it from flying / dislodging due to wind. This will help in retaining the moisture within the covered concrete by preventing it from direct contact with heavy wind and radiation from sun.</li>'+
+   '<li><u>Plastic Shrinkage Cracks:-</u> RDC shall not be responsible for plastic shrinkage cracks, which happen during the initial stage of concrete placement due to lack of precautions like not covering with the plastic sheets, lack of sprinkling of water to control moisture loss due to evaporation from the fresh concrete.</li>'+
+   '<li><u>Leakage Cracks:-</u> RDC shall not be responsible for any kind of leakage in the structure, which occurs due to poor compaction at the time of concrete placing or settlement of formwork.</li></ol>'+
+   '<p><b><i>*RDC reserves the right to effect changes in Aggregate Proportion with or without prior intimation to customer due to change in incoming raw material properties and weather conditions.*</i></b></p>'+
+   '<p>Hoping you find our offer as per your requirements. In case of any further clarifications kindly give us an opportunity to elaborate the same.</p>'+
+   '<p>It is our endeavor to provide you with the best product and services. We look forward to long lasting rewarding relationship &amp; be a key partner in the implementation of your various projects.</p>'+
+   '<div class="foot"><div class="sign"><p>Thanking You,</p><p>For '+esc(st.company)+'</p><br><p>Name : '+esc(st.sName)+'</p><p>Contact: '+esc(st.sPhone)+'</p><p>Email:- '+esc(st.sEmail)+'</p></div>'+
+   '<img src="'+IMG_GPTW+'" alt=""></div>'+
+  '</div></div>';
+  fitDocs();
+}
+$$("[data-q]").forEach(function(i){i.oninput=function(){S.q[i.dataset.q]=i.value;save();renderQuote();};});
+
+/* ---------- Settings ---------- */
+function renderSet(){
+  saveUI();
+  renderStdNotes();
+  if(!S.fam3)S.fam3="OPFA";renderMixAdmin();
+  var h='<thead><tr><th>Material</th><th>Set A</th><th>Set B</th><th>Set C</th></tr></thead><tbody>';
+  KEYS.forEach(function(k){h+='<tr><td>'+NAMES[k]+'</td>'+["A","B","C"].map(function(x){
+    return '<td><input class="i rt" data-x="'+x+'" data-k="'+k+'" type="number" inputmode="decimal" step="any" value="'+esc(S.rates[x][k])+'" style="padding:7px 6px;text-align:right;min-width:68px"></td>';}).join("")+'</tr>';});
+  $("#rateTbl").innerHTML=h+'</tbody>';
+  $$("#rateTbl .rt").forEach(function(i){i.oninput=function(){S.rates[i.dataset.x][i.dataset.k]=i.value;mark();};});
+  $$("[data-s]").forEach(function(i){if(i.closest("#certScope"))return;if(document.activeElement!==i)i.value=S.set[i.dataset.s]==null?"":S.set[i.dataset.s];});
+}
+$$("[data-s]").forEach(function(i){if(i.closest("#certScope"))return;i.oninput=function(){S.set[i.dataset.s]=i.value;mark();};});
+$("#resetAll").onclick=function(){S.rates=clone(DEF_RATES);S.rsOver={};S.set=clone(DEF_SET);mark();renderSet();toast(S.autoSave?"Defaults restored":"Defaults restored. Tap Save changes to keep them.");};
+
+/* ---------- Docs: fit to screen & print ---------- */
+function fitDocs(){
+  $$(".docwrap").forEach(function(w){var d=$(".doc",w);if(!d)return;
+    d.style.transform="none";var W=d.offsetWidth,s=Math.min(1,w.clientWidth/W);
+    d.style.transform="scale("+s+")";w.style.height=Math.ceil(d.offsetHeight*s)+"px";});
+}
+window.addEventListener("resize",fitDocs);
+$$("[data-print]").forEach(function(b){b.onclick=function(){
+  var which=b.dataset.print;
+  if(which==="quote"&&!selMixes().length){toast("Select at least one grade first");return;}
+  var sec=$("#tab-"+which);sec.classList.add("printing");
+  var t=document.title;
+  document.title=which==="quote"?("Quotation "+(S.q.no||"")+" "+(S.q.project||"")).trim():("Mix Design Certificate "+(S.c.project||"")).trim();
+  setTimeout(function(){try{window.print();}catch(e){toast("Printing is blocked here. Open the page in your browser.");}
+    setTimeout(function(){sec.classList.remove("printing");document.title=t;fitDocs();},500);},60);
+};});
+window.addEventListener("afterprint",function(){$$(".printing").forEach(function(s){s.classList.remove("printing");});fitDocs();});
+
+/* ---------- Admin: mix design editor ---------- */
+var FIELDS=[["cem","Cement"],["fa","Flyash"],["ms","Microsilica"],["a10","10 mm"],["a20","20 mm"],["sand","Sand"],["water","Water"],["adm","Admixture"]];
+function isEdited(m){var d=DEF_BYID[m.id];if(!d)return "new";
+  var keys=FIELDS.map(function(f){return f[0];}).concat(["grade","fam","rs","scc","slump","maxAgg"]);
+  for(var i=0;i<keys.length;i++){if(String(d[keys[i]])!==String(m[keys[i]]))return "edited";}return "";}
+function renderMixAdmin(){
+  segFam($("#famSeg3"),"fam3",renderMixAdmin);
+  var list=MIXES.filter(function(m){return m.fam===S.fam3;});
+  $("#mixList").innerHTML=list.length?list.map(function(m){
+    var bin=m.cem+m.fa+m.ms,e=isEdited(m);
+    return '<button class="mrow" data-id="'+esc(m.id)+'"><span class="g">'+esc(m.grade)+'</span>'+
+      '<span class="m">'+[m.cem,m.fa,m.ms].filter(function(x,i){return i===0||x;}).join("+")+' binder · 10mm '+m.a10+' · 20mm '+m.a20+' · sand '+m.sand+'<br>water '+m.water+' · adm '+m.adm+' · w/c '+(bin?(m.water/bin).toFixed(2):"-")+' · set '+rsOf(m)+
+      (e?' <span class="pill '+(e==="new"?"n":"e")+'">'+(e==="new"?"New":"Edited")+'</span>':'')+'</span>'+
+      '<span class="c">₹'+inr(rmCost(m))+'</span></button>';}).join(""):'<div class="empty">No grades in this mix type yet.</div>';
+  $$("#mixList .mrow").forEach(function(b){b.onclick=function(){openMix(b.dataset.id);};});
+}
+var editing=null,delArm=false;
+function openMix(id){
+  var m=id?BYID[id]:null;delArm=false;
+  editing=m?clone(m):{id:"x"+Date.now().toString(36),fam:S.fam3||"OPFA",grade:"",cem:0,fa:0,ms:0,a10:0,a20:0,sand:0,water:160,adm:0,rs:"A",scc:false,slump:"",maxAgg:""};
+  if(m&&S.rsOver[m.id])editing.rs=S.rsOver[m.id];
+  var isNew=!m,orig=m&&DEF_BYID[m.id];
+  $("#mixPane").innerHTML='<h2>'+(isNew?"Add new grade":"Edit "+esc(m.grade)+" ("+esc(famOf(m.fam).name)+")")+'</h2>'+
+   '<div class="grid2">'+
+    '<div><label class="f">Mix type</label><select class="i" data-e="fam">'+FAMS.map(function(f){return '<option value="'+f.k+'"'+(editing.fam===f.k?" selected":"")+'>'+f.name+'</option>';}).join("")+'</select></div>'+
+    '<div><label class="f">Grade name</label><input class="i" data-e="grade" placeholder="e.g. M55" value="'+esc(editing.grade)+'"></div>'+
+   '</div>'+
+   '<label class="chk"><input type="checkbox" data-e="scc"'+(editing.scc?" checked":"")+'> Self-compacting (SCC)</label>'+
+   '<h3 style="margin:14px 0 0;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.6px">Quantities, kg/m³</h3>'+
+   '<div class="grid2">'+FIELDS.map(function(f){return '<div><label class="f">'+f[1]+'</label><input class="i" type="number" inputmode="decimal" step="any" data-e="'+f[0]+'" value="'+esc(editing[f[0]])+'"></div>';}).join("")+'</div>'+
+   '<div class="grid2">'+
+    '<div><label class="f">Rate set</label><select class="i" data-e="rs">'+["A","B","C"].map(function(x){return '<option value="'+x+'"'+(editing.rs===x?" selected":"")+'>Set '+x+' (adm ₹'+num(S.rates[x].adm)+')</option>';}).join("")+'</select></div>'+
+    '<div><label class="f">Slump / flow (mm)</label><input class="i" data-e="slump" placeholder="auto" value="'+esc(editing.slump)+'"></div>'+
+    '<div><label class="f">Max aggregate (mm)</label><input class="i" data-e="maxAgg" placeholder="auto" value="'+esc(editing.maxAgg)+'"></div>'+
+   '</div>'+
+   '<div class="card" style="margin:14px 0 0;background:var(--grn-l);border-color:#cfe9d8" id="mixPrev"></div>'+
+   '<div class="btns"><button class="btn o" id="mxCancel">Cancel</button><button class="btn g" id="mxSave">Save</button></div>'+
+   (orig&&isEdited(m)?'<div class="btns"><button class="btn o sm" id="mxRestore">Restore original values</button></div>':'')+
+   (isNew?'':'<div class="btns"><button class="btn r sm" id="mxDel">Delete this grade</button></div>');
+  function readForm(){$$("[data-e]",$("#mixPane")).forEach(function(i){var k=i.dataset.e;
+    if(i.type==="checkbox")editing[k]=i.checked;
+    else if(i.type==="number")editing[k]=num(i.value);
+    else editing[k]=i.value.trim();});}
+  function prev(){readForm();var bin=editing.cem+editing.fa+editing.ms,r=S.rates[editing.rs],t=0;
+    FIELDS.forEach(function(f){t+=num(editing[f[0]])*num(r[f[0]]);});
+    var mass=FIELDS.reduce(function(a,f){return a+num(editing[f[0]]);},0);
+    $("#mixPrev").innerHTML='<div class="kv"><span>Cementitious</span><b>'+bin+' kg</b></div>'+
+      '<div class="kv"><span>w/c ratio</span><b>'+(bin?(editing.water/bin).toFixed(2):"-")+'</b></div>'+
+      '<div class="kv"><span>Total mass</span><b>'+inr(mass)+' kg/m³</b></div>'+
+      '<div class="kv tot"><span>R.M cost</span><b>₹'+inr(t)+'</b></div>';}
+  $$("[data-e]",$("#mixPane")).forEach(function(i){i.oninput=prev;i.onchange=prev;});
+  prev();
+  $("#mxCancel").onclick=closeMix;
+  $("#mxSave").onclick=function(){readForm();
+    if(!editing.grade){toast("Enter a grade name");return;}
+    var dup=MIXES.some(function(x){return x.id!==editing.id&&x.fam===editing.fam&&x.grade.toLowerCase()===editing.grade.toLowerCase();});
+    if(dup){toast(editing.grade+" already exists in "+famOf(editing.fam).name);return;}
+    if(editing.cem<=0){toast("Cement must be more than 0");return;}
+    delete S.rsOver[editing.id];
+    var name=editing.grade;
+    if(m){Object.assign(m,editing);}else{MIXES.push(editing);}
+    rebuild();S.fam3=editing.fam;save();closeMix();renderMixAdmin();toast("Saved "+name);};
+  if($("#mxRestore"))$("#mxRestore").onclick=function(){Object.assign(m,clone(orig));delete S.rsOver[m.id];rebuild();save();closeMix();renderMixAdmin();toast("Original restored");};
+  if($("#mxDel"))$("#mxDel").onclick=function(e){
+    if(!delArm){delArm=true;e.target.textContent="Tap again to delete "+m.grade;return;}
+    MIXES.splice(MIXES.indexOf(m),1);S.sel=S.sel.filter(function(x){return x!==m.id;});delete S.marg[m.id];delete S.rsOver[m.id];
+    rebuild();save();closeMix();renderMixAdmin();toast("Deleted");};
+  $("#mixSheet").classList.add("on");
+}
+function closeMix(){$("#mixSheet").classList.remove("on");editing=null;}
+$("#mixSheet").onclick=function(e){if(e.target.id==="mixSheet")closeMix();};
+$("#addMix").onclick=function(){openMix(null);};
+var resetArm=false;
+$("#resetMixes").onclick=function(e){
+  if(!resetArm){resetArm=true;e.target.textContent="Tap again to confirm reset";setTimeout(function(){resetArm=false;e.target.textContent="Reset all mix designs to original";},3000);return;}
+  resetArm=false;S.mixes=clone(DEF_MIXES);MIXES=S.mixes;S.rsOver={};rebuild();
+  S.sel=S.sel.filter(function(id){return BYID[id];});save();renderMixAdmin();e.target.textContent="Reset all mix designs to original";toast("Mix designs reset");};
+
+/* ---------- Backup ---------- */
+$("#expBtn").onclick=function(){
+  var data={app:"rdc-mixquote",v:1,saved:new Date().toISOString(),mixes:S.mixes,rates:S.rates,rsOver:S.rsOver,set:S.set};
+  data.gMargin=S.gMargin;data.img={truck:IMG_TRUCK,logo:IMG_LOGO,badge:IMG_GPTW};
+  saveFile(new Blob([JSON.stringify(data)],{type:"application/json"}),"RDC_mix_backup_"+today()+".json");};
+$("#impBtn").onclick=function(){$("#impFile").click();};
+$("#impFile").onchange=function(e){var f=e.target.files[0];if(!f)return;var rd=new FileReader();
+  rd.onload=function(){try{var d=JSON.parse(rd.result);
+    if(d.app!=="rdc-mixquote"||!Array.isArray(d.mixes))throw 0;
+    localStorage.setItem(BASE_LS,JSON.stringify(d));
+    var st=JSON.parse(localStorage.getItem(LS)||"{}");
+    ["mixes","rates","rsOver","set"].forEach(function(k){delete st[k];});
+    st.gMargin=d.gMargin||st.gMargin||0;st.sel=[];if(st.c&&!st.c.no)st.c.no=(d.set||{}).cCertNo||"";
+    dirty=false;save=function(){};localStorage.setItem(LS,JSON.stringify(st));location.reload();
+  }catch(err){toast("That file is not a valid backup");}e.target.value="";};
+  rd.readAsText(f);};
+
+/* ---------- PIN ---------- */
+var unlocked=false,pinNext=null;
+function needPin(){return !!(S.set.pin&&String(S.set.pin).length)&&!unlocked;}
+$("#pinOk").onclick=function(){if($("#pinIn").value===String(S.set.pin)){unlocked=true;$("#pinSheet").classList.remove("on");$("#pinIn").value="";if(pinNext)pinNext();}else toast("Wrong PIN");};
+$("#pinCancel").onclick=function(){$("#pinSheet").classList.remove("on");$("#pinIn").value="";};
+
+/* ---------- Quotation notes ---------- */
+function fillTokens(t){var st=S.set;return esc(t).replace(/\{(gst|linePump|boomPump|valid)\}/g,function(_,k){return esc(st[k]);});}
+function notesHtml(){
+  var std=(S.set.notes||[]).filter(function(n){return String(n).trim();});
+  var ext=(S.q.notes||[]).filter(function(n){return String(n).trim();});
+  var all=std.map(fillTokens).concat(ext.map(esc));
+  if(!all.length)return "";
+  return '<p><b>Notes:-</b></p><ol>'+all.map(function(n){return '<li>'+n.replace(/\n/g,"<br>")+'</li>';}).join("")+'</ol>';
+}
+function hasPin(){return !!(S.set.pin&&String(S.set.pin).length);}
+function askPin(then){
+  if(!hasPin()){toast("Set an admin PIN in the Admin tab first");return;}
+  if(unlocked){then();return;}
+  pinNext=then;$("#pinSheet").classList.add("on");setTimeout(function(){$("#pinIn").focus();},50);
+}
+function renderQNotes(){
+  if(!S.q.notes)S.q.notes=[];
+  var ok=hasPin()&&unlocked;
+  $("#qnLock").textContent=ok?"🔓 Unlocked":"🔒 Admin only";
+  $("#qNotesList").innerHTML=S.q.notes.length?S.q.notes.map(function(n,i){
+    return '<div class="sel-item" style="grid-template-columns:1fr auto"><div style="white-space:pre-wrap">'+esc(n)+'</div>'+
+      (ok?'<button class="x" data-qn="'+i+'">Remove</button>':'')+'</div>';}).join("")
+    :'<div class="muted">No extra notes. The standard notes from Admin are always printed.</div>';
+  $$("[data-qn]").forEach(function(b){b.onclick=function(){S.q.notes.splice(+b.dataset.qn,1);save();renderQuote();toast("Note removed");};});
+  $("#qNoteNew").textContent=!hasPin()?"+ Add note (set an admin PIN first)":ok?"+ Add note":"+ Add note (needs admin PIN)";
+}
+$("#qNoteNew").onclick=function(){askPin(function(){renderQuote();$("#qNoteAdd").style.display="block";$("#qNoteBtns").style.display="none";$("#qNoteText").focus();});};
+$("#qNoteCancel").onclick=function(){$("#qNoteAdd").style.display="none";$("#qNoteBtns").style.display="";$("#qNoteText").value="";};
+$("#qNoteSave").onclick=function(){
+  if(!(hasPin()&&unlocked)){toast("Admin PIN needed");return;}
+  var t=$("#qNoteText").value.trim();if(!t){toast("Type the note first");return;}
+  S.q.notes.push(t);save();$("#qNoteText").value="";$("#qNoteCancel").onclick();renderQuote();toast("Note added");};
+
+function renderStdNotes(){
+  var n=S.set.notes||(S.set.notes=[]);
+  $("#stdNotes").innerHTML=n.map(function(t,i){
+    return '<div class="sel-item" style="grid-template-columns:auto 1fr;align-items:start"><b style="padding-top:10px">'+(i+1)+'.</b>'+
+      '<textarea class="i sn" data-i="'+i+'" style="min-height:58px">'+esc(t)+'</textarea>'+
+      '<div class="d" style="grid-column:2"><button class="btn o sm" data-up="'+i+'"'+(i===0?" disabled":"")+'>↑</button><button class="btn o sm" data-dn="'+i+'"'+(i===n.length-1?" disabled":"")+'>↓</button><span style="flex:1"></span><button class="x" data-del="'+i+'">Delete</button></div></div>';}).join("")||'<div class="muted">No standard notes.</div>';
+  $$("#stdNotes .sn").forEach(function(t){t.oninput=function(){n[+t.dataset.i]=t.value;mark();};});
+  $$("#stdNotes [data-up]").forEach(function(b){b.onclick=function(){var i=+b.dataset.up;n.splice(i-1,0,n.splice(i,1)[0]);mark();renderStdNotes();};});
+  $$("#stdNotes [data-dn]").forEach(function(b){b.onclick=function(){var i=+b.dataset.dn;n.splice(i+1,0,n.splice(i,1)[0]);mark();renderStdNotes();};});
+  $$("#stdNotes [data-del]").forEach(function(b){b.onclick=function(){n.splice(+b.dataset.del,1);mark();renderStdNotes();toast("Note deleted");};});
+}
+$("#stdAdd").onclick=function(){S.set.notes.push("");mark();renderStdNotes();var a=$$("#stdNotes .sn");a[a.length-1].focus();};
+$("#stdReset").onclick=function(){S.set.notes=clone(DEF_SET.notes);mark();renderStdNotes();toast("Notes reset");};
+
+/* ---------- Admin save / discard ---------- */
+var leaveTo=null;
+function snap(){adminSnap=clone({rates:S.rates,set:S.set,rsOver:S.rsOver});}
+function fmtTime(iso){if(!iso)return "";var d=new Date(iso);return d.toLocaleDateString("en-IN",{day:"2-digit",month:"short"})+", "+d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"});}
+function saveUI(){
+  $("#saveBar").classList.toggle("on",dirty&&S.tab==="set");
+  $("#autoSave").checked=!!S.autoSave;
+  $("#saveBtn").disabled=!dirty;$("#discardBtn").disabled=!dirty;
+  $("#saveBtn").style.opacity=$("#discardBtn").style.opacity=dirty?1:.45;
+  $("#saveInfo").textContent=(dirty?"Unsaved changes. ":"All changes saved. ")+(S.savedAt?"Last saved "+fmtTime(S.savedAt)+".":"")+
+    (S.autoSave?" Mix design edits and all other changes are saved as you type.":" Mix design edits are saved by the Save button inside each grade.");
+}
+function mark(){if(S.autoSave){commit(true);return;}dirty=true;saveUI();}
+function commit(quiet){dirty=false;S.savedAt=new Date().toISOString();snap();save();saveUI();if(!quiet)toast("Changes saved");}
+function discard(){if(!adminSnap)return;S.rates=clone(adminSnap.rates);S.set=clone(adminSnap.set);S.rsOver=clone(adminSnap.rsOver);
+  dirty=false;save();renderSet();saveUI();toast("Changes discarded");}
+$("#saveBtn").onclick=$("#sbSave").onclick=function(){commit();};
+$("#discardBtn").onclick=$("#sbDiscard").onclick=discard;
+$("#autoSave").onchange=function(e){S.autoSave=e.target.checked;if(S.autoSave&&dirty)commit();else{save();saveUI();}};
+$("#lvStay").onclick=function(){$("#leaveSheet").classList.remove("on");leaveTo=null;};
+$("#lvSave").onclick=function(){$("#leaveSheet").classList.remove("on");commit();var t=leaveTo;leaveTo=null;if(t)go(t);};
+$("#lvDiscard").onclick=function(){$("#leaveSheet").classList.remove("on");discard();var t=leaveTo;leaveTo=null;if(t)go(t);};
+window.addEventListener("beforeunload",function(e){if(dirty){e.preventDefault();e.returnValue="";}});
+
+
+/* ---------- PDF, share, first run ---------- */
+var dl=null;
+var inClaude=!!(window.claude&&window.claude.use);
+function saveFile(blob,name){
+  if(inClaude){
+    if(!dl){toast("Saving files is not available in this view");return;}
+    dl.save({filename:name,data:blob}).then(function(){toast("Saved");},function(e){toast(e&&e.code==="declined"?"Not saved":"Could not save the file");});return;}
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1000);toast("Downloaded "+name);
+}
+function pdfName(which){
+  var n=which==="quote"?"Quotation "+(S.q.no||"")+" "+(S.q.project||""):"Mix Certificate "+(S.c.project||"");
+  return n.replace(/[^\p{L}\p{N} _.-]+/gu," ").replace(/\s+/g," ").trim()+".pdf";
+}
+async function makePdf(which){
+  var docs=$$("#"+which+"Out .doc");
+  if(!docs.length||(which==="quote"&&!selMixes().length)){toast("Select at least one grade first");return null;}
+  var land=which==="cert",pdf=new window.jspdf.jsPDF({orientation:land?"landscape":"portrait",unit:"mm",format:"a4",compress:true});
+  var W=land?297:210,H=land?210:297,M=land?6:8,first=true;
+  var host=document.createElement("div");host.style.cssText="position:fixed;left:-12000px;top:0;background:#fff";document.body.appendChild(host);
+  try{
+    for(var i=0;i<docs.length;i++){
+      var d=docs[i].cloneNode(true);d.style.transform="none";host.innerHTML="";host.appendChild(d);
+      await Promise.all($$("img",d).map(function(im){return im.decode?im.decode().catch(function(){}):0;}));
+      var top=d.getBoundingClientRect().top,total=d.offsetHeight,wpx=d.offsetWidth;
+      var mmPx=(W-2*M)/wpx,pageH=(H-2*M)/mmPx;
+      if(land){mmPx=Math.min(mmPx,(H-2*M)/total);pageH=total;}
+      var breaks=$$("tr,li,p,.qhead,.foot",d).map(function(e){return e.getBoundingClientRect().bottom-top;});
+      var cv=await window.html2canvas(d,{scale:2,backgroundColor:"#ffffff",logging:false}),k=cv.height/total,y=0;
+      while(y<total-2){
+        var end=Math.min(total,y+pageH);
+        if(end<total){var ok=breaks.filter(function(b){return b>y+pageH*0.5&&b<=end;});if(ok.length)end=Math.max.apply(null,ok)+1;}
+        var part=document.createElement("canvas");part.width=cv.width;part.height=Math.max(1,Math.round((end-y)*k));
+        var cx=part.getContext("2d");cx.fillStyle="#fff";cx.fillRect(0,0,part.width,part.height);
+        cx.drawImage(cv,0,Math.round(y*k),cv.width,part.height,0,0,cv.width,part.height);
+        if(!first)pdf.addPage();first=false;
+        pdf.addImage(part.toDataURL("image/jpeg",0.93),"JPEG",(W-wpx*mmPx)/2,M,wpx*mmPx,(end-y)*mmPx);
+        y=end;
+      }
+    }
+  }finally{host.remove();}
+  return pdf.output("blob");
+}
+function onPdf(which,share){
+  if(!window.jspdf||!window.html2canvas){toast("PDF tools did not load. Check the internet and reopen.");return;}
+  toast("Making PDF…");
+  makePdf(which).then(function(blob){
+    if(!blob)return;var name=pdfName(which);
+    if(share){navigator.share({files:[new File([blob],name,{type:"application/pdf"})]}).catch(function(e){if(e.name!=="AbortError")saveFile(blob,name);});}
+    else saveFile(blob,name);
+  }).catch(function(){toast("Could not make the PDF");});
+}
+$$("[data-pdf]").forEach(function(b){b.onclick=function(){onPdf(b.dataset.pdf,false);};});
+$$("[data-share]").forEach(function(b){b.onclick=function(){onPdf(b.dataset.share,true);};});
+try{if(!inClaude&&navigator.canShare&&navigator.canShare({files:[new File(["x"],"a.pdf",{type:"application/pdf"})]}))$$("[data-share]").forEach(function(b){b.hidden=false;});}catch(e){}
+if(inClaude){$$("[data-print]").forEach(function(b){b.hidden=true;});window.claude.use("downloads").then(function(x){dl=x;});}
+if(IMG_LOGO)$("#hdLogo").src=IMG_LOGO;
+if(!MIXES.length){
+  $("#setupCard").hidden=false;
+  $("#setupBtn").onclick=function(){$("#impFile").click();};
+}
+
+function renderTab(){({grades:renderGrades,cost:renderCost,cert:renderCert,quote:renderQuote,set:renderSet})[S.tab]();}
+snap();go(S.tab==="set"&&S.set.pin?"grades":(S.tab||"grades"));
+})();
+</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});</script>
+</body>
+</html>
